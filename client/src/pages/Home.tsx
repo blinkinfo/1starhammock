@@ -1,33 +1,38 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { trpc } from "@/lib/trpc";
+import { ArrowDownRight, ArrowUpRight, CheckCircle2, ClipboardCheck, ExternalLink, Eye, FileCheck2, LockKeyhole, Menu, MoveRight, ShieldCheck, Sparkles, X } from "lucide-react";
+import { useState } from "react";
+import { Link } from "wouter";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
+const googleListingUrl = "https://share.google/ZuK935S2j7TSfbLOV";
+
+function Metric({ value, label }: { value: string; label: string }) {
+  return <div className="border-l border-white/10 pl-4"><p className="font-mono text-2xl tracking-[-0.06em] text-white sm:text-3xl">{value}</p><p className="mt-1 text-[10px] uppercase tracking-[0.15em] text-white/40">{label}</p></div>;
+}
+
 export default function Home() {
-  // The useAuth hook provides authentication state.
-  // To implement login/logout, call logout(), or start login from an event
-  // handler: onClick={() => startLogin()} (imported from "@/const"). Never call
-  // startLogin() during render (no href={startLogin()}) — it mints a one-time
-  // nonce cookie and must run only at the moment of navigation.
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
-
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const { isAuthenticated, user } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { data: stats } = trpc.review.stats.useQuery(undefined, { refetchInterval: 15000 });
+  const submitted = stats?.totalSubmissions ?? 0;
+  const verified = stats?.verifiedSubmissions ?? 0;
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
-    </div>
+    <main className="overflow-hidden bg-[#08090c] text-white selection:bg-[#c9ff63] selection:text-[#0b0e07]">
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_85%_8%,rgba(201,255,99,0.1),transparent_25%),radial-gradient(circle_at_0%_38%,rgba(101,116,255,0.1),transparent_24%)]" />
+      <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12"><Link href="/" className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-xl bg-[#c9ff63] font-mono text-sm font-bold tracking-[-0.1em] text-[#111509]">1★</span><span className="font-medium tracking-[-0.04em]">1StarHammock</span></Link><nav className="hidden items-center gap-7 text-sm text-white/55 md:flex"><a href="#record" className="transition hover:text-white">The record</a><a href="#how-it-works" className="transition hover:text-white">Verification</a><a href="#take-action" className="transition hover:text-white">Take action</a></nav><div className="hidden items-center gap-3 md:flex">{isAuthenticated ? <Link href="/my-submissions" className="text-sm text-white/60 transition hover:text-white">My submissions</Link> : null}<Link href="/submit" className="inline-flex h-10 items-center gap-2 rounded-full bg-[#c9ff63] px-4 text-xs font-medium text-[#111509] transition hover:bg-[#d8ff8d]">Document a review <MoveRight className="size-3.5" /></Link></div><button onClick={() => setMenuOpen((value) => !value)} className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] md:hidden" aria-label="Toggle navigation">{menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}</button></header>
+      {menuOpen && <div className="relative z-20 mx-5 rounded-2xl border border-white/10 bg-[#111217]/95 p-4 shadow-2xl md:hidden"><nav className="grid gap-1"><a onClick={() => setMenuOpen(false)} href="#record" className="rounded-xl px-3 py-3 text-sm text-white/70 hover:bg-white/[0.06]">The record</a><a onClick={() => setMenuOpen(false)} href="#how-it-works" className="rounded-xl px-3 py-3 text-sm text-white/70 hover:bg-white/[0.06]">Verification</a><a onClick={() => setMenuOpen(false)} href="#take-action" className="rounded-xl px-3 py-3 text-sm text-white/70 hover:bg-white/[0.06]">Take action</a><Link href="/submit" className="mt-2 rounded-xl bg-[#c9ff63] px-3 py-3 text-sm font-medium text-[#111509]">Document a review</Link></nav></div>}
+
+      <section className="relative mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 lg:px-12"><div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_300px]"><div><div className="eyebrow"><span className="size-1.5 rounded-full bg-[#c9ff63]" /> PERSONAL ACCOUNT · JAIPUR</div><h1 className="mt-7 max-w-4xl text-[clamp(3.6rem,10vw,8.6rem)] font-medium leading-[0.82] tracking-[-0.085em]">A stay should not end <span className="text-white/35">with no choice.</span></h1><p className="mt-10 max-w-2xl text-base leading-8 text-white/60 sm:text-lg">This is a public record of one guest’s documented experience at Hammock Hostels Jaipur — and an invitation for independent, honest feedback.</p><div className="mt-10 flex flex-col gap-3 sm:flex-row"><Link href="/submit" className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-[#c9ff63] px-6 text-sm font-medium text-[#111509] transition hover:-translate-y-0.5 hover:bg-[#d8ff8d] active:scale-[0.97]">Document a review <ArrowDownRight className="size-4" /></Link><a href="#record" className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-white/15 px-6 text-sm text-white/75 transition hover:border-white/30 hover:bg-white/[0.04] active:scale-[0.97]">Read the account <MoveRight className="size-4" /></a></div></div><aside className="rounded-[1.8rem] border border-white/10 bg-white/[0.035] p-6"><div className="flex items-center justify-between"><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">Live record</span><span className="size-2 rounded-full bg-[#c9ff63] shadow-[0_0_16px_3px_rgba(201,255,99,0.35)]" /></div><div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-1"><Metric value={String(verified).padStart(2, "0")} label="verified records" /><Metric value={String(submitted).padStart(2, "0")} label="private submissions" /></div><p className="mt-8 border-t border-white/10 pt-4 text-xs leading-5 text-white/40">Counts update from internally verified records. No individual reviewer details are public.</p></aside></div></section>
+
+      <section id="record" className="relative border-y border-white/10 bg-[#0c0d11] px-5 py-20 sm:px-8 sm:py-28 lg:px-12"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr]"><div><div className="eyebrow"><ClipboardCheck className="size-3.5" /> THE DOCUMENTED ACCOUNT</div><p className="mt-6 max-w-sm text-2xl leading-[1.12] tracking-[-0.045em] text-white/80">A confirmed, pre-paid stay was disrupted after more than about a month.</p></div><article className="max-w-3xl"><div className="border-l border-[#c9ff63]/50 pl-6 text-xl font-medium leading-[1.45] tracking-[-0.035em] text-white sm:text-2xl">“I had a confirmed, pre-paid booking and had already been staying at the hostel for more than about a month. To accommodate new customers for a few days, I was moved to a smaller dorm room against my wishes.”</div><p className="mt-8 max-w-2xl text-sm leading-7 text-white/55">When the change was challenged, a staff member was rude and said there was no choice, that the guest would have to do whatever staff said, and that they could check out if they did not like it. This account is limited to the pre-paid booking context, the forced room change, and that staff interaction.</p></article></div></section>
+
+      <section id="how-it-works" className="relative px-5 py-20 sm:px-8 sm:py-28 lg:px-12"><div className="mx-auto max-w-7xl"><div className="flex flex-col justify-between gap-8 md:flex-row md:items-end"><div><div className="eyebrow"><ShieldCheck className="size-3.5" /> A PRIVATE REVIEW PATH</div><h2 className="mt-5 max-w-2xl text-4xl font-medium leading-[0.95] tracking-[-0.06em] sm:text-6xl">Public feedback, <span className="text-white/35">handled carefully.</span></h2></div><p className="max-w-sm text-sm leading-7 text-white/55">The page links directly to the relevant listing. Any evidence submitted here is private and subject to a human decision.</p></div><div className="mt-14 grid gap-3 md:grid-cols-3"><article className="rounded-[1.7rem] border border-white/10 bg-white/[0.025] p-6"><span className="font-mono text-xs text-[#c9ff63]">01</span><h3 className="mt-10 text-lg font-medium">Choose independently</h3><p className="mt-3 text-sm leading-6 text-white/50">Visit the listing and form your own view. This site does not ask for a particular rating.</p></article><article className="rounded-[1.7rem] border border-white/10 bg-white/[0.025] p-6"><span className="font-mono text-xs text-[#c9ff63]">02</span><h3 className="mt-10 text-lg font-medium">Keep your evidence private</h3><p className="mt-3 text-sm leading-6 text-white/50">A screenshot and one-way profile duplicate check protect the integrity of the internal record.</p></article><article className="rounded-[1.7rem] border border-white/10 bg-white/[0.025] p-6"><span className="font-mono text-xs text-[#c9ff63]">03</span><h3 className="mt-10 text-lg font-medium">Screen, then decide</h3><p className="mt-3 text-sm leading-6 text-white/50">Automated checks flag obvious mismatches. Final approval stays with the owner.</p></article></div></div></section>
+
+      <section id="take-action" className="relative mx-5 mb-5 overflow-hidden rounded-[2.2rem] border border-[#c9ff63]/15 bg-[#c9ff63] px-6 py-14 text-[#111509] sm:mx-8 sm:px-12 sm:py-20 lg:mx-12"><div className="absolute -right-12 -top-24 size-72 rounded-full border border-[#111509]/10" /><div className="absolute right-10 top-8 font-mono text-[10rem] font-bold leading-none tracking-[-0.15em] text-[#111509]/[0.06]">1★</div><div className="relative mx-auto max-w-7xl"><div className="flex max-w-xl items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-[#111509]/55"><Sparkles className="size-3.5" /> TAKE ACTION, ON YOUR TERMS</div><h2 className="mt-6 max-w-4xl text-4xl font-medium leading-[0.93] tracking-[-0.065em] sm:text-6xl">If you believe this was wrong, share your honest opinion.</h2><p className="mt-7 max-w-2xl text-sm leading-7 text-[#111509]/65">Read the listing first, make your own decision, and leave feedback that reflects your experience or perspective.</p><div className="mt-9 flex flex-col gap-3 sm:flex-row"><a href={googleListingUrl} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#111509] px-6 text-sm text-white transition hover:-translate-y-0.5 hover:bg-black active:scale-[0.97]">Open Google listing <ExternalLink className="size-4" /></a><Link href="/submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#111509]/20 px-6 text-sm transition hover:bg-[#111509]/5 active:scale-[0.97]">Document feedback <FileCheck2 className="size-4" /></Link></div></div></section>
+
+      <footer className="relative mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 text-xs text-white/40 sm:px-8 sm:flex-row sm:items-end sm:justify-between lg:px-12"><div><div className="flex items-center gap-2 text-sm text-white/75"><span className="grid size-6 place-items-center rounded-lg bg-white/10 font-mono text-[9px]">1★</span>1StarHammock</div><p className="mt-3 max-w-xl leading-5">A personal accountability record. It is not affiliated with Google or Hammock Hostels and it does not request a specific rating.</p></div><div className="flex items-center gap-4"><Link href="/my-submissions" className="transition hover:text-white">Private status</Link>{user?.role === "admin" ? <Link href="/admin" className="transition hover:text-white">Owner queue</Link> : null}</div></footer>
+    </main>
   );
 }

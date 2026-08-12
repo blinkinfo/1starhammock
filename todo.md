@@ -15,3 +15,4 @@
 - [x] Remove all wallet connection, USDC reward, on-chain transfer, and reward-balance functionality from the requested experience.
 - [x] Ensure all public copy describes review participation as voluntary and non-incentivized.
 - [x] Add server tests covering review submission validation, duplicate detection, owner-only access, and approval or rejection decisions.
+- [x] Replace the public hero description so it does not characterize the record as one guest’s experience.

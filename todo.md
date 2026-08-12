@@ -16,3 +16,4 @@
 - [x] Ensure all public copy describes review participation as voluntary and non-incentivized.
 - [x] Add server tests covering review submission validation, duplicate detection, owner-only access, and approval or rejection decisions.
 - [x] Replace the public hero description so it does not characterize the record as one guest’s experience.
+- [ ] Create the public GitHub repository 1starhammock and push the verified application source.
